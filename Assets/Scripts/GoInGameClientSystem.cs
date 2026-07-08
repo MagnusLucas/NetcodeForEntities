@@ -7,7 +7,7 @@ using UnityEngine;
 partial struct GoInGameClientSystem : ISystem {
     [BurstCompile]
     public void OnCreate(ref SystemState state) {
-
+        state.RequireForUpdate<NetworkId>();
     }
 
     //[BurstCompile]
