@@ -8,11 +8,8 @@ using UnityEngine;
 [WorldSystemFilter(WorldSystemFilterFlags.ServerSimulation)]
 partial struct GoInGameServerSystem : ISystem {
 
-    private bool spawnBlue;
-
     [BurstCompile]
     public void OnCreate(ref SystemState state) {
-        spawnBlue = true;
         state.RequireForUpdate<EntitiesReferences>();
         state.RequireForUpdate<NetworkId>();
     }
@@ -23,15 +20,15 @@ partial struct GoInGameServerSystem : ISystem {
 
         EntitiesReferences entitiesReferences = SystemAPI.GetSingleton<EntitiesReferences>();
 
-        foreach ((RefRO <ReceiveRpcCommandRequest> receiveRpcCommandRequest, Entity entity) in SystemAPI.Query<RefRO<ReceiveRpcCommandRequest>>().WithAll<GoInGameRequestRpc>().WithEntityAccess()) {
+        foreach ((
+            RefRO <ReceiveRpcCommandRequest> receiveRpcCommandRequest,
+            Entity entity) 
+            in SystemAPI.Query<RefRO<ReceiveRpcCommandRequest>>().WithAll<GoInGameRequestRpc>().WithEntityAccess()) {
             Debug.Log("Client connected to server!");
 
             entityCommandBuffer.AddComponent(receiveRpcCommandRequest.ValueRO.SourceConnection, new NetworkStreamInGame());
-            
 
-
-            Entity playerEntity = entityCommandBuffer.Instantiate(spawnBlue ? entitiesReferences.playerBluePrefabEntity : entitiesReferences.playerRedPrefabEntity);
-            spawnBlue = !spawnBlue;
+            Entity playerEntity = entityCommandBuffer.Instantiate(entitiesReferences.playerPrefabEntity);
 
             entityCommandBuffer.SetComponent(playerEntity, LocalTransform.FromPosition(new float3(UnityEngine.Random.Range(-10, 10), 0, 0)));
 

@@ -3,8 +3,7 @@ using UnityEngine;
 
 public class EntitiesReferencesAuthoring : MonoBehaviour {
 
-    public GameObject playerBluePrefabGameObjects;
-    public GameObject playerRedPrefabGameObjects;
+    public GameObject playerPrefabGameObject;
 
 
     public class Baker : Baker<EntitiesReferencesAuthoring> {
@@ -12,8 +11,7 @@ public class EntitiesReferencesAuthoring : MonoBehaviour {
             Entity entity = GetEntity(TransformUsageFlags.Dynamic);
 
             AddComponent(entity, new EntitiesReferences {
-                playerBluePrefabEntity = GetEntity(authoring.playerBluePrefabGameObjects, TransformUsageFlags.Dynamic),
-                playerRedPrefabEntity = GetEntity(authoring.playerRedPrefabGameObjects, TransformUsageFlags.Dynamic),
+                playerPrefabEntity = GetEntity(authoring.playerPrefabGameObject, TransformUsageFlags.Dynamic),
             });
         }
     }
@@ -22,7 +20,6 @@ public class EntitiesReferencesAuthoring : MonoBehaviour {
 
 public struct EntitiesReferences : IComponentData {
 
-    public Entity playerBluePrefabEntity;
-    public Entity playerRedPrefabEntity;
+    public Entity playerPrefabEntity;
 
 }
