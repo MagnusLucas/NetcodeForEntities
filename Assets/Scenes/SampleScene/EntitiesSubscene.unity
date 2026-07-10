@@ -164,6 +164,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playerPrefabGameObject: {fileID: 9049016748902206988, guid: db3a97f0e316ddc47848410d0102e76e, type: 3}
+  redPlayerVisualPrefab: {fileID: 7577812154762872985, guid: dfe40b7385a1345488477ee3050317fe, type: 3}
+  bluePlayerVisualPrefab: {fileID: 8520944679232706410, guid: 66dc768ef6f33dd48911c1f1d2570de7, type: 3}
 --- !u!1 &562808752
 GameObject:
   m_ObjectHideFlags: 0
