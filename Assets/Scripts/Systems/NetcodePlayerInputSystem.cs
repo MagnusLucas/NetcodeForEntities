@@ -1,7 +1,6 @@
 using Unity.Burst;
 using Unity.Entities;
 using Unity.NetCode;
-using UnityEngine;
 
 [UpdateInGroup(typeof(GhostInputSystemGroup))]
 partial struct NetcodePlayerInputSystem : ISystem {
