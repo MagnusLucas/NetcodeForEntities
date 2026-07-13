@@ -5,6 +5,7 @@ using Unity.Mathematics;
 using Unity.NetCode;
 using Unity.Transforms;
 
+[WorldSystemFilter(WorldSystemFilterFlags.ClientSimulation)]
 partial struct PlayerVisualsSystem : ISystem {
 
     [BurstCompile]
@@ -13,7 +14,7 @@ partial struct PlayerVisualsSystem : ISystem {
         EntityCommandBuffer entityCommandBuffer = new EntityCommandBuffer(Allocator.Temp);
         EntitiesReferences entitiesReferences = SystemAPI.GetSingleton<EntitiesReferences>();
 
-        foreach ((RefRW<PlayerVisuals> playerVisuals, Entity playerEntity) in SystemAPI.Query<RefRW<PlayerVisuals>>().WithAll<Player, GhostOwnerIsLocal>().WithEntityAccess()) {
+        foreach ((_, Entity playerEntity) in SystemAPI.Query<PlayerVisuals>().WithAll<GhostOwnerIsLocal>().WithEntityAccess()) {
 
             entityCommandBuffer.SetComponentEnabled<PlayerVisuals>(playerEntity, false);
 
@@ -25,7 +26,7 @@ partial struct PlayerVisualsSystem : ISystem {
 
         }
 
-        foreach ((RefRW<PlayerVisuals> playerVisuals, Entity playerEntity) in SystemAPI.Query<RefRW<PlayerVisuals>>().WithAll<Player>().WithNone<GhostOwnerIsLocal>().WithEntityAccess()) {
+        foreach ((_, Entity playerEntity) in SystemAPI.Query<PlayerVisuals>().WithNone<GhostOwnerIsLocal>().WithEntityAccess()) {
             entityCommandBuffer.SetComponentEnabled<PlayerVisuals>(playerEntity, false);
 
             Entity visualsEntity = entityCommandBuffer.Instantiate(entitiesReferences.redPlayerVisualEntity);

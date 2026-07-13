@@ -22,29 +22,25 @@ partial struct GameLogicSystem : ISystem {
         return new float3(x, SPAWN_HEIGHT, z);
     }
 
-    private DynamicBuffer<EntityFall> GetScoreBuffer(ref SystemState state) {
-        foreach ((_, Entity scoreEntity) in SystemAPI.Query<RefRW<Score>>().WithEntityAccess()) {
-
-            return state.EntityManager.GetBuffer<EntityFall>(scoreEntity);
-        }
-
-        throw new System.Exception("No score entity fall buffer");
-    }
 
     private void PrintScore(ref SystemState state) {
         string result = "";
-        DynamicBuffer<EntityFall> dynamicBuffer = GetScoreBuffer(ref state);
+        DynamicBuffer<EntityFall> entityFallBuffer = SystemAPI.GetSingletonBuffer<EntityFall>();
 
         foreach ((_, Entity entity) in SystemAPI.Query<Player>().WithEntityAccess()){
 
             result += entity + ": ";
+
+            // The score of each player is how many times other players have fallen off the map.
+            // entityFallBuffer stores entity falls, so if the fallen entity is not this entity - this entity should get a point
             int entityScore = 0;
 
-            foreach(EntityFall fallenEntity in dynamicBuffer) {
-                if (entity != fallenEntity.entity) {
+            foreach(EntityFall entityFall in entityFallBuffer) {
+                if (entity != entityFall.entity) {
                     entityScore++;
                 }
             }
+
             result += entityScore + ", ";
         }
 
@@ -63,13 +59,9 @@ partial struct GameLogicSystem : ISystem {
             if (localTransform.ValueRO.Position.y < Y_COORDINATE_RESPAWN_CUTOFF) {
                 entityCommandBuffer.SetComponent(entity, LocalTransform.FromPosition(RandomSpawnPosition()));
 
-                foreach ((_,
-                    Entity scoreEntity)
-                    in SystemAPI.Query<RefRW<Score>>().WithEntityAccess()) {
+                DynamicBuffer<EntityFall> entityFallBuffer = SystemAPI.GetSingletonBuffer<EntityFall>();
+                entityFallBuffer.Add(new EntityFall { entity = entity});
 
-                    DynamicBuffer<EntityFall> dynamicBuffer = state.EntityManager.GetBuffer<EntityFall>(scoreEntity);
-                    dynamicBuffer.Add(new EntityFall { entity = entity});
-                }
 
                 PrintScore(ref state);
             }
