@@ -30,7 +30,7 @@ partial struct GoInGameServerSystem : ISystem {
 
             Entity playerEntity = entityCommandBuffer.Instantiate(entitiesReferences.playerPrefabEntity);
 
-            entityCommandBuffer.SetComponent(playerEntity, LocalTransform.FromPosition(new float3(UnityEngine.Random.Range(-10, 10), 0, 0)));
+            entityCommandBuffer.SetComponent(playerEntity, LocalTransform.FromPosition(new float3(UnityEngine.Random.Range(-5, 5), 0, 0)));
 
             NetworkId networkId = SystemAPI.GetComponent<NetworkId>(receiveRpcCommandRequest.ValueRO.SourceConnection);
 
