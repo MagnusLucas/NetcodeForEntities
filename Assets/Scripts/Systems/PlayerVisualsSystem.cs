@@ -14,9 +14,9 @@ partial struct PlayerVisualsSystem : ISystem {
         EntityCommandBuffer entityCommandBuffer = new EntityCommandBuffer(Allocator.Temp);
         EntitiesReferences entitiesReferences = SystemAPI.GetSingleton<EntitiesReferences>();
 
-        foreach ((_, Entity playerEntity) in SystemAPI.Query<PlayerVisuals>().WithAll<GhostOwnerIsLocal>().WithEntityAccess()) {
+        foreach ((_, Entity playerEntity) in SystemAPI.Query<AddPlayerVisuals>().WithAll<GhostOwnerIsLocal>().WithEntityAccess()) {
 
-            entityCommandBuffer.SetComponentEnabled<PlayerVisuals>(playerEntity, false);
+            entityCommandBuffer.SetComponentEnabled<AddPlayerVisuals>(playerEntity, false);
 
             Entity visualsEntity = entityCommandBuffer.Instantiate(entitiesReferences.bluePlayerVisualEntity);
 
@@ -26,8 +26,8 @@ partial struct PlayerVisualsSystem : ISystem {
 
         }
 
-        foreach ((_, Entity playerEntity) in SystemAPI.Query<PlayerVisuals>().WithNone<GhostOwnerIsLocal>().WithEntityAccess()) {
-            entityCommandBuffer.SetComponentEnabled<PlayerVisuals>(playerEntity, false);
+        foreach ((_, Entity playerEntity) in SystemAPI.Query<AddPlayerVisuals>().WithNone<GhostOwnerIsLocal>().WithEntityAccess()) {
+            entityCommandBuffer.SetComponentEnabled<AddPlayerVisuals>(playerEntity, false);
 
             Entity visualsEntity = entityCommandBuffer.Instantiate(entitiesReferences.redPlayerVisualEntity);
 

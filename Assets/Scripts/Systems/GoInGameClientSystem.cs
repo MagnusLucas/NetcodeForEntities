@@ -26,11 +26,6 @@ partial struct GoInGameClientSystem : ISystem {
 
         entityCommandBuffer.Playback(state.EntityManager);
     }
-
-    [BurstCompile]
-    public void OnDestroy(ref SystemState state) {
-
-    }
 }
 
 

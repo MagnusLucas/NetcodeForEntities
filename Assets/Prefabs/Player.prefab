@@ -13,7 +13,6 @@ GameObject:
   - component: {fileID: 2474644886820005402}
   - component: {fileID: 2683855892614246470}
   - component: {fileID: 7815828516134852930}
-  - component: {fileID: 5422238905257819887}
   - component: {fileID: 6542291995549715846}
   - component: {fileID: 8058733619956548681}
   - component: {fileID: 5852164414428123636}
@@ -51,9 +50,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac940684142203947ae368661a866e27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  teammateMaterial: {fileID: 2100000, guid: 6d869cbc3d0476b408281366de5f7363, type: 2}
-  enemyMaterial: {fileID: 2100000, guid: 43801cbd36d352a4ebf1933e770f5a4a, type: 2}
-  playerVisual: {fileID: 0}
 --- !u!114 &2474644886820005402
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -104,19 +100,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 426b541ac09483f448156c52d467f553, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &5422238905257819887
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9049016748902206988}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0a9a88c9370cafc459bc7ee4015d789c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  value: 3
 --- !u!54 &6542291995549715846
 Rigidbody:
   m_ObjectHideFlags: 0
