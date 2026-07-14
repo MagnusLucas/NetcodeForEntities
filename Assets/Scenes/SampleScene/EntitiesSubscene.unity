@@ -163,9 +163,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 101de3a930d654541a82af13a51704eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  playerPrefabGameObject: {fileID: 9049016748902206988, guid: db3a97f0e316ddc47848410d0102e76e, type: 3}
-  redPlayerVisualPrefab: {fileID: 7577812154762872985, guid: dfe40b7385a1345488477ee3050317fe, type: 3}
-  bluePlayerVisualPrefab: {fileID: 8520944679232706410, guid: 66dc768ef6f33dd48911c1f1d2570de7, type: 3}
+  redPlayerPrefabGameObject: {fileID: 5717706380551185394, guid: 4aa1044d2fe161643a62a3069257f2e7, type: 3}
+  bluePlayerPrefabGameObject: {fileID: 2855775229086587062, guid: 37eccd646aa17684b815b31aa6e073be, type: 3}
 --- !u!1 &562808752
 GameObject:
   m_ObjectHideFlags: 0
