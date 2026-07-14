@@ -18,4 +18,7 @@ public class GameInput : MonoBehaviour {
         return playerInputActions.Player.Move.ReadValue<Vector2>().normalized;
     }
 
+    private void OnDestroy() {
+        playerInputActions.Disable();
+    }
 }

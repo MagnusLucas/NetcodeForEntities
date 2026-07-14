@@ -9,6 +9,11 @@ using Unity.Transforms;
 partial struct PlayerVisualsSystem : ISystem {
 
     [BurstCompile]
+    public void OnCreate(ref SystemState state) {
+        state.RequireForUpdate<EntitiesReferences>();
+    }
+
+    [BurstCompile]
     public void OnUpdate(ref SystemState state) {
 
         EntityCommandBuffer entityCommandBuffer = new EntityCommandBuffer(Allocator.Temp);
